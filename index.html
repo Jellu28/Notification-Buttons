@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="style.css" />
+    <script
+      src="https://kit.fontawesome.com/5e9bce2ee8.js"
+      crossorigin="anonymous"
+    ></script>
+    <title>Buttons</title>
+  </head>
+  <body>
+    <div id="notificationBox"></div>
+    <div class="buttons">
+      <button onclick="showNotification(submitMes)">Submit</button>
+      <button onclick="showNotification(invalidMes)">Invalid</button>
+      <button onclick="showNotification(errorMes)">Error</button>
+    </div>
+
+    <script>
+      const notificationBox = document.querySelector("#notificationBox");
+      const submitMes =
+        '<i class="fa-solid fa-circle-check"></i> Successfully submitted!';
+      const errorMes =
+        '<i class="fa-solid fa-circle-xmark"></i> Something went wrong, try again later.';
+      const invalidMes =
+        '<i class="fa-solid fa-triangle-exclamation"></i> Invalid verification code.';
+
+      function showNotification(mes) {
+        const notification = document.createElement("div");
+        notification.classList.add("notification");
+        notification.innerHTML = mes;
+
+        notificationBox.appendChild(notification);
+
+        if (mes.includes("wrong")) {
+          notification.classList.add("error");
+        }
+        if (mes.includes("Invalid")) {
+          notification.classList.add("invalid");
+        }
+
+        setTimeout(() => {
+          notification.remove();
+        }, 5000);
+      }
+    </script>
+  </body>
+</html>
