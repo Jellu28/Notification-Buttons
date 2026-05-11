@@ -33,12 +33,15 @@ button {
   height: 60px;
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
   margin: 10px 0;
+  animation: appear 500ms linear forwards;
+  transform: translateX(-100%);
 }
-@keyframes move {
+@keyframes appear {
   100% {
-    width: 0;
+    transform: translateX(0);
   }
 }
+
 .notification::after {
   content: "";
   width: 100%;
@@ -48,6 +51,11 @@ button {
   bottom: 0;
   left: 0;
   animation: move 5s forwards;
+}
+@keyframes move {
+  100% {
+    width: 0;
+  }
 }
 #notificationBox {
   display: flex;
